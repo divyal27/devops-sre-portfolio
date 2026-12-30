@@ -105,7 +105,7 @@ export default function ResumeModal({ isOpen, onClose }) {
                   <div key={exp.id}>
                     <div className="flex justify-between font-semibold">
                       <span>
-                        {exp.role} — {exp.company}
+                        {exp.role} ({exp.employmentType}) — {exp.company}
                       </span>
                       <span className="font-mono text-[11px] text-[#57554E]">
                         {exp.period}
@@ -145,9 +145,9 @@ export default function ResumeModal({ isOpen, onClose }) {
                 <h2 className="font-mono text-[11px] font-bold uppercase tracking-wider border-b border-[#D6D3C9] pb-1 mb-1.5">
                   Education
                 </h2>
-                <div className="font-semibold">{profile.education.degree}</div>
+                <div className="font-semibold">{profile.education.institution}</div>
                 <div className="text-[#57554E]">
-                  {profile.education.institution} ({profile.education.period})
+                  {profile.education.status} · {profile.education.location}
                 </div>
               </div>
               <div>

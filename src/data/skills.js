@@ -83,7 +83,7 @@ export const skillDomains = [
       {
         name: 'Ansible',
         projectIds: [],
-        internshipNote: 'Production staging/prod automation at Hisan Labs (~50% faster setup)',
+        internshipNote: 'Configuration management and environment automation in production DevOps workflows',
       },
     ],
   },
@@ -167,7 +167,6 @@ export const skillDomains = [
       {
         name: 'Loki, Promtail & ELK',
         projectIds: ['centralized-observability-platform'],
-        internshipNote: 'ELK alerting at Hisan Labs (-35% MTTR)',
       },
       {
         name: 'Chaos Mesh',
