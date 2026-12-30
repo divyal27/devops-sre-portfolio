@@ -1,9 +1,11 @@
 import React, { useState, useEffect, useCallback } from 'react';
+import { MotionConfig } from 'framer-motion';
 import { Toaster } from 'sonner';
 import TopSpecBar from './components/TopSpecBar';
 import Hero from './components/Hero';
 import CompartmentSwitcher from './components/CompartmentSwitcher';
 import SkillsMatrix from './components/SkillsMatrix';
+import TeamOpsSection from './components/TeamOpsSection';
 import ExperienceSection from './components/ExperienceSection';
 import CertificationsSection from './components/CertificationsSection';
 import ProjectSpecDrawer from './components/ProjectSpecDrawer';
@@ -49,50 +51,58 @@ export default function App() {
   }, []);
 
   return (
-    <div className="min-h-screen bg-[#F4F3EE] text-[#141413] flex flex-col">
-      <Toaster
-        position="bottom-right"
-        toastOptions={{
-          style: {
-            background: '#141413',
-            color: '#FAF9F5',
-            border: '1px solid #141413',
-            borderRadius: '0px',
-            fontFamily: 'JetBrains Mono, monospace',
-            fontSize: '12px',
-          },
-        }}
-      />
-
-      <TopSpecBar onOpenResume={() => setIsResumeOpen(true)} />
-
-      <main className="flex-1">
-        <Hero onOpenResume={() => setIsResumeOpen(true)} />
-
-        <CompartmentSwitcher
-          activeTrack={activeTrack}
-          onSelectTrack={setActiveTrack}
-          onSelectProject={handleSelectProject}
+    <MotionConfig reducedMotion="user">
+      <div className="min-h-screen bg-[#F4F3EE] text-[#141413] flex flex-col">
+        <Toaster
+          position="bottom-right"
+          toastOptions={{
+            style: {
+              background: '#141413',
+              color: '#FAF9F5',
+              border: '1px solid #141413',
+              borderRadius: '0px',
+              fontFamily: 'JetBrains Mono, monospace',
+              fontSize: '12px',
+            },
+          }}
         />
 
-        <SkillsMatrix onSelectProject={handleSelectProject} />
+        <TopSpecBar onOpenResume={() => setIsResumeOpen(true)} />
 
-        <ExperienceSection />
+        <main className="flex-1">
+          <Hero
+            onOpenResume={() => setIsResumeOpen(true)}
+            activeTrack={activeTrack}
+            onSelectTrack={setActiveTrack}
+          />
 
-        <CertificationsSection />
-      </main>
+          <CompartmentSwitcher
+            activeTrack={activeTrack}
+            onSelectTrack={setActiveTrack}
+            onSelectProject={handleSelectProject}
+          />
 
-      <Footer />
+          <SkillsMatrix onSelectProject={handleSelectProject} />
 
-      <ProjectSpecDrawer
-        project={selectedProject}
-        onClose={handleCloseProject}
-      />
+          <TeamOpsSection />
 
-      <ResumeModal
-        isOpen={isResumeOpen}
-        onClose={() => setIsResumeOpen(false)}
-      />
-    </div>
+          <ExperienceSection />
+
+          <CertificationsSection />
+        </main>
+
+        <Footer />
+
+        <ProjectSpecDrawer
+          project={selectedProject}
+          onClose={handleCloseProject}
+        />
+
+        <ResumeModal
+          isOpen={isResumeOpen}
+          onClose={() => setIsResumeOpen(false)}
+        />
+      </div>
+    </MotionConfig>
   );
 }

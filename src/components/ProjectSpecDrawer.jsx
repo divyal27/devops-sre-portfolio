@@ -1,10 +1,17 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { X, ArrowUpRight, ShieldAlert, Layers } from 'lucide-react';
+import { X, ArrowUpRight, ShieldAlert, Layers, ChevronDown } from 'lucide-react';
 import { GithubIcon } from './BrandIcons';
 import ArchitectureSchematic from './ArchitectureSchematic';
+import { EASE_DRAWER, EASE_OUT, SPRING_ACCORDION } from '../utils/motion';
 
 export default function ProjectSpecDrawer({ project, onClose }) {
+  const [notesExpanded, setNotesExpanded] = useState(true);
+
+  useEffect(() => {
+    setNotesExpanded(true);
+  }, [project?.id]);
+
   useEffect(() => {
     if (!project) return;
     const handleKey = (e) => {
@@ -26,7 +33,7 @@ export default function ProjectSpecDrawer({ project, onClose }) {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          transition={{ duration: 0.16 }}
+          transition={{ duration: 0.18, ease: EASE_OUT }}
           className="fixed inset-0 z-50 bg-[#141413]/55 flex justify-end"
           onClick={onClose}
           role="dialog"
@@ -38,7 +45,7 @@ export default function ProjectSpecDrawer({ project, onClose }) {
             initial={{ x: '100%' }}
             animate={{ x: 0 }}
             exit={{ x: '100%' }}
-            transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
+            transition={{ duration: 0.28, ease: EASE_DRAWER }}
             onClick={(e) => e.stopPropagation()}
             className="w-full max-w-4xl h-full bg-[#FAF9F5] border-l border-[#141413] overflow-y-auto flex flex-col"
           >
@@ -68,7 +75,7 @@ export default function ProjectSpecDrawer({ project, onClose }) {
                 type="button"
                 onClick={onClose}
                 aria-label="Close project specification"
-                className="hit44 p-2 border border-[#D6D3C9] bg-[#F4F3EE] hover:border-[#141413] text-[#141413] transition-colors shrink-0"
+                className="tactile-press hit44 p-2 border border-[#D6D3C9] bg-[#F4F3EE] hover:border-[#141413] text-[#141413] shrink-0"
               >
                 <X className="w-4 h-4" aria-hidden="true" />
               </button>
@@ -94,7 +101,7 @@ export default function ProjectSpecDrawer({ project, onClose }) {
                   href={project.repoUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-[#E84A1A] text-[#FAF9F5] font-mono text-xs font-semibold tracking-wide hover:bg-[#CF3D11] transition-colors shrink-0"
+                  className="tactile-press inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-[#E84A1A] text-[#FAF9F5] font-mono text-xs font-semibold tracking-wide hover:bg-[#CF3D11] shrink-0"
                 >
                   <GithubIcon className="w-4 h-4" />
                   <span>VIEW GITHUB REPO</span>
@@ -130,7 +137,7 @@ export default function ProjectSpecDrawer({ project, onClose }) {
                 </div>
               </div>
 
-              {/* Animated Interactive Architecture Schematic */}
+              {/* Animated 2.5D Interactive Architecture Schematic */}
               <ArchitectureSchematic
                 schematic={project.schematic}
                 projectId={project.id}
@@ -154,25 +161,53 @@ export default function ProjectSpecDrawer({ project, onClose }) {
                 </div>
               </div>
 
-              {/* Engineering Notes / Failure Handling */}
-              <div>
-                <div className="flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-wider text-[#141413] mb-3">
-                  <ShieldAlert className="w-3.5 h-3.5 text-[#E84A1A]" aria-hidden="true" />
-                  <span>ENGINEERING NOTES & FAILURE HANDLING</span>
-                </div>
-                <ul className="space-y-2.5 border border-[#D6D3C9] bg-[#F4F3EE]/60 p-4">
-                  {project.engineeringNotes.map((note, idx) => (
-                    <li
-                      key={idx}
-                      className="flex items-start gap-3 text-sm text-[#141413] leading-relaxed"
+              {/* Slide-Down Expander: Engineering Notes & Failure Handling */}
+              <div className="border border-[#D6D3C9] bg-[#F4F3EE]/60">
+                <button
+                  type="button"
+                  onClick={() => setNotesExpanded((v) => !v)}
+                  aria-expanded={notesExpanded}
+                  className="w-full px-4 py-3 flex items-center justify-between gap-3 bg-[#FAF9F5] hover:bg-[#ECEAE2]/60 transition-colors"
+                >
+                  <span className="flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-wider text-[#141413]">
+                    <ShieldAlert className="w-3.5 h-3.5 text-[#E84A1A]" aria-hidden="true" />
+                    <span>ENGINEERING NOTES & FAILURE HANDLING ({project.engineeringNotes.length})</span>
+                  </span>
+                  <motion.span
+                    animate={{ rotate: notesExpanded ? 180 : 0 }}
+                    transition={{ duration: 0.2, ease: EASE_OUT }}
+                    className="text-[#57554E]"
+                  >
+                    <ChevronDown className="w-4 h-4" aria-hidden="true" />
+                  </motion.span>
+                </button>
+
+                <AnimatePresence initial={false}>
+                  {notesExpanded && (
+                    <motion.div
+                      key="notes-body"
+                      initial={{ height: 0, opacity: 0 }}
+                      animate={{ height: 'auto', opacity: 1 }}
+                      exit={{ height: 0, opacity: 0 }}
+                      transition={SPRING_ACCORDION}
+                      className="overflow-hidden border-t border-[#D6D3C9]"
                     >
-                      <span className="font-mono text-[11px] font-semibold text-[#E84A1A] pt-0.5 shrink-0">
-                        {String(idx + 1).padStart(2, '0')}
-                      </span>
-                      <span>{note}</span>
-                    </li>
-                  ))}
-                </ul>
+                      <ul className="space-y-2.5 p-4">
+                        {project.engineeringNotes.map((note, idx) => (
+                          <li
+                            key={idx}
+                            className="flex items-start gap-3 text-sm text-[#141413] leading-relaxed"
+                          >
+                            <span className="font-mono text-[11px] font-semibold text-[#E84A1A] pt-0.5 shrink-0">
+                              {String(idx + 1).padStart(2, '0')}
+                            </span>
+                            <span>{note}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
               </div>
             </div>
           </motion.div>

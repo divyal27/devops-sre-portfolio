@@ -253,4 +253,46 @@ export const skillDomains = [
       },
     ],
   },
+  {
+    id: 'team-ops-workflow',
+    code: 'D-07',
+    domain: 'Team & Ops Workflow',
+    tools: [
+      {
+        name: 'Jira',
+        projectIds: ['ephemeral-pr-environments', 'autoremediate-slops'],
+      },
+      {
+        name: 'Linear',
+        projectIds: [],
+        internshipNote: 'Scoped sprint/infra issue tracking with acceptance criteria & rollback steps',
+      },
+      {
+        name: 'Slack',
+        projectIds: [
+          'gitops-eks-platform',
+          'autoremediate-slops',
+          'slops-sre-platform',
+        ],
+      },
+      {
+        name: 'GitHub Workflows',
+        projectIds: [
+          'gitops-eks-platform',
+          'ephemeral-pr-environments',
+          'slops-sre-platform',
+          'container-supply-chain-security',
+          'shift-left-security-pipeline',
+        ],
+      },
+      {
+        name: 'Runbook Documentation',
+        projectIds: ['autoremediate-slops', 'slops-sre-platform'],
+      },
+      {
+        name: 'Incident Postmortems',
+        projectIds: ['autoremediate-slops', 'slops-sre-platform'],
+      },
+    ],
+  },
 ];

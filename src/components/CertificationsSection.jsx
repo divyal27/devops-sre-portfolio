@@ -1,16 +1,24 @@
 import React from 'react';
+import { motion } from 'framer-motion';
 import { Award, ArrowUpRight } from 'lucide-react';
 import { certifications } from '../data/certifications';
 import { profile } from '../data/profile';
+import { VIEWPORT_ONCE, blueprintLineVariants, EASE_OUT } from '../utils/motion';
 
 export default function CertificationsSection() {
   return (
-    <section id="credentials" className="border-b border-[#D6D3C9] py-12 sm:py-16 bg-[#FAF9F5]">
+    <section id="credentials" className="border-b border-[#D6D3C9] py-12 sm:py-16">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+        <motion.div
+          initial={{ opacity: 0, y: 12 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={VIEWPORT_ONCE}
+          transition={{ duration: 0.36, ease: EASE_OUT }}
+          className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-5"
+        >
           <div>
             <div className="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-[#E84A1A] mb-1.5">
-              SECTION 04 // CREDENTIALS
+              SECTION 05 // CREDENTIALS
             </div>
             <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#141413] tracking-tight">
               Certifications & Verified Training
@@ -26,9 +34,24 @@ export default function CertificationsSection() {
             <span>VIEW FULL LINKEDIN PROFILE</span>
             <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
           </a>
-        </div>
+        </motion.div>
 
-        <div className="border border-[#D6D3C9] bg-[#F4F3EE]/40 overflow-x-auto">
+        <motion.div
+          variants={blueprintLineVariants}
+          initial="hidden"
+          whileInView="visible"
+          viewport={VIEWPORT_ONCE}
+          style={{ transformOrigin: 'left' }}
+          className="h-px bg-[#D6D3C9] w-full mb-8"
+        />
+
+        <motion.div
+          initial={{ opacity: 0, y: 14 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={VIEWPORT_ONCE}
+          transition={{ duration: 0.38, ease: EASE_OUT }}
+          className="border border-[#D6D3C9] bg-[#FAF9F5] overflow-x-auto"
+        >
           <table className="w-full text-left border-collapse min-w-[640px]">
             <thead>
               <tr className="border-b border-[#D6D3C9] bg-[#ECEAE2]/70 font-mono text-[11px] uppercase tracking-wider text-[#57554E]">
@@ -82,7 +105,7 @@ export default function CertificationsSection() {
               ))}
             </tbody>
           </table>
-        </div>
+        </motion.div>
       </div>
     </section>
   );
