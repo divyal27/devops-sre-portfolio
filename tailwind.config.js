@@ -7,33 +7,31 @@ export default {
   theme: {
     extend: {
       colors: {
-        neo: {
-          bg: '#fcf8f2',
-          yellow: '#fde047',
-          yellowDark: '#eab308',
-          green: '#86efac',
-          greenDark: '#22c55e',
-          blue: '#93c5fd',
-          blueDark: '#3b82f6',
-          pink: '#f472b6',
-          orange: '#fdba74',
-          purple: '#c084fc',
-          card: '#ffffff',
-          darkBg: '#121212',
-          darkCard: '#1e1e1e',
-        }
+        paper: {
+          canvas: '#F4F3EE',
+          surface: '#FAF9F5',
+          inset: '#ECEAE2',
+          grid: '#D6D3C9',
+        },
+        ink: {
+          primary: '#141413',
+          secondary: '#57554E',
+          muted: '#7A776E',
+        },
+        signal: {
+          orange: '#E84A1A',
+          orangeHover: '#CF3D11',
+          healthy: '#1D6F42',
+          gate: '#B91C1C',
+          warn: '#B45309',
+        },
       },
       fontFamily: {
-        sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
-        mono: ['JetBrains Mono', 'Fira Code', 'monospace'],
+        display: ['Space Grotesk', 'Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+        sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'sans-serif'],
+        mono: ['JetBrains Mono', 'IBM Plex Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
       },
-      boxShadow: {
-        'neo-sm': '2px 2px 0px 0px #000000',
-        'neo': '4px 4px 0px 0px #000000',
-        'neo-lg': '6px 6px 0px 0px #000000',
-        'neo-xl': '8px 8px 0px 0px #000000',
-      }
     },
   },
   plugins: [],
-}
+};

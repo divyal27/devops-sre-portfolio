@@ -2,68 +2,104 @@
 @tailwind components;
 @tailwind utilities;
 
-body {
-  margin: 0;
-  font-family: 'Inter', sans-serif;
-  background-color: #fcf8f2;
-  color: #000000;
-  overflow-x: hidden;
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #F4F3EE;
+    color: #141413;
+  }
+
+  body {
+    margin: 0;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: #F4F3EE;
+    color: #141413;
+    overflow-x: hidden;
+  }
 }
 
-/* Neo-Brutalist Dot Grid */
-.neo-grid {
-  background-image: radial-gradient(#000000 1.2px, transparent 1.2px);
-  background-size: 20px 20px;
+/* Subtle Swiss Blueprint Hairline Grid */
+.blueprint-grid {
+  background-image:
+    linear-gradient(to right, rgba(214, 211, 201, 0.45) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(214, 211, 201, 0.45) 1px, transparent 1px);
+  background-size: 32px 32px;
 }
 
-/* Custom Neo Scrollbar */
+/* Ghost Studio minimum 44px touch target utility */
+.hit44 {
+  position: relative;
+}
+.hit44::after {
+  content: '';
+  position: absolute;
+  inset: 50% auto auto 50%;
+  transform: translate(-50%, -50%);
+  min-width: 44px;
+  min-height: 44px;
+  width: 100%;
+  height: 100%;
+}
+
+/* Mechanical Swiss hairline focus ring */
+:focus-visible {
+  outline: 2px solid #E84A1A;
+  outline-offset: 2px;
+}
+
+/* Clean custom scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #fcf8f2;
-  border-left: 2px solid #000000;
+  background: #F4F3EE;
+  border-left: 1px solid #D6D3C9;
 }
 ::-webkit-scrollbar-thumb {
-  background: #000000;
+  background: #B8B4A8;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #fde047;
+  background: #141413;
 }
 
-/* Neo Brutalist Button Tactile Physics (Emil Kowalski Design Eng Standard) */
-.neo-btn {
-  border: 2px solid #000000;
-  box-shadow: 3px 3px 0px 0px #000000;
-  transition: transform 120ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 120ms cubic-bezier(0.16, 1, 0.3, 1);
-  will-change: transform;
+/* Hide horizontal scrollbar on tab rail */
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
 }
-.neo-btn:hover {
-  transform: translate(-1.5px, -1.5px);
-  box-shadow: 5px 5px 0px 0px #000000;
-}
-.neo-btn:active {
-  transform: translate(2px, 2px);
-  box-shadow: 1px 1px 0px 0px #000000;
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }
 
-.neo-card {
-  border: 2px solid #000000;
-  box-shadow: 4px 4px 0px 0px #000000;
-}
-
-.neo-card-lg {
-  border: 3px solid #000000;
-  box-shadow: 6px 6px 0px 0px #000000;
-}
-
-/* Accessibility: Respect OS Reduced Motion */
+/* Respect OS Reduced Motion (WCAG 2.3 / Ghost Studio rule) */
 @media (prefers-reduced-motion: reduce) {
   *, ::before, ::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+}
+
+/* Print Styles for 1-Page ATS Resume */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  #printable-resume,
+  #printable-resume * {
+    visibility: visible;
+  }
+  #printable-resume {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    padding: 0;
+    margin: 0;
+    border: none !important;
+    box-shadow: none !important;
+    background: #ffffff !important;
   }
 }
