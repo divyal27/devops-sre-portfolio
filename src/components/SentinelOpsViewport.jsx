@@ -9,6 +9,7 @@ import {
   FileCode2,
 } from 'lucide-react';
 import { EASE_OUT } from '../utils/motion';
+import { SimulatedMetricCounter } from './TelemetryTick';
 
 // Code-split Three.js bundle so it ONLY downloads when SentinelOps 3D view is opened
 const SentinelOps3DViewer = lazy(() => import('./SentinelOps3DViewer'));
@@ -19,8 +20,8 @@ const INCIDENT_PHASES = [
     time: 'T+00s',
     title: 'High Latency Spike',
     nodeId: 'k8s',
-    p95: '1,420ms',
-    avail: '93.6%',
+    p95Num: 1420,
+    availNum: 93.6,
     budget: 'Burning (14x)',
     statusTone: 'gate',
     caption:
@@ -31,8 +32,8 @@ const INCIDENT_PHASES = [
     time: 'T+18s',
     title: 'Prometheus Alert Fires',
     nodeId: 'obs',
-    p95: '1,380ms',
-    avail: '94.1%',
+    p95Num: 1380,
+    availNum: 94.1,
     budget: 'Alert Firing',
     statusTone: 'alert',
     caption:
@@ -43,8 +44,8 @@ const INCIDENT_PHASES = [
     time: 'T+42s',
     title: 'Argo CD git revert Rollback',
     nodeId: 'argocd',
-    p95: '490ms',
-    avail: '98.4%',
+    p95Num: 490,
+    availNum: 98.4,
     budget: 'Rolling Back',
     statusTone: 'orange',
     caption:
@@ -55,8 +56,8 @@ const INCIDENT_PHASES = [
     time: 'T+68s',
     title: 'Service Recovered (SLO Met)',
     nodeId: 'k8s',
-    p95: '118ms',
-    avail: '99.8%',
+    p95Num: 118,
+    availNum: 99.8,
     budget: '214m / 216m',
     statusTone: 'healthy',
     caption:
@@ -65,8 +66,8 @@ const INCIDENT_PHASES = [
 ];
 
 const NORMAL_TELEMETRY = {
-  p95: '112ms',
-  avail: '99.9%',
+  p95Num: 112,
+  availNum: 99.9,
   budget: '216m / 216m',
   caption:
     'Normal steady-state flow: Git push -> 4-layer DevSecOps CI -> GHCR sha- image -> Argo CD sync -> kind pods -> Prometheus/Loki/Grafana.',
@@ -435,13 +436,19 @@ export default function SentinelOpsViewport({ architecture3D }) {
           </button>
         </div>
 
-        {/* Simulated Telemetry Metrics Readout */}
+        {/* Simulated Telemetry Metrics Readout with Live Monospace Counter */}
         <div className="flex flex-wrap items-center gap-2 font-mono text-[11px]">
           <span className="px-2 py-0.5 bg-[#FAF9F5] border border-[#D6D3C9] text-[#141413]">
-            p95: <strong>{currentTelemetry.p95}</strong>
+            p95:{' '}
+            <strong>
+              <SimulatedMetricCounter targetValue={currentTelemetry.p95Num} suffix="ms" />
+            </strong>
           </span>
           <span className="px-2 py-0.5 bg-[#FAF9F5] border border-[#D6D3C9] text-[#141413]">
-            Avail: <strong>{currentTelemetry.avail}</strong>
+            Avail:{' '}
+            <strong>
+              <SimulatedMetricCounter targetValue={currentTelemetry.availNum} suffix="%" decimals={1} />
+            </strong>
           </span>
           <span className="px-2 py-0.5 bg-[#FAF9F5] border border-[#D6D3C9] text-[#141413]">
             Budget: <strong>{currentTelemetry.budget}</strong>

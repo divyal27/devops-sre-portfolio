@@ -332,33 +332,28 @@ export default function CompartmentSwitcher({
   return (
     <section id="projects" className="border-b border-[#D6D3C9] py-12 sm:py-16">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Scroll-Drawn Blueprint Section Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 12 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={VIEWPORT_ONCE}
-          transition={{ duration: 0.36, ease: EASE_OUT }}
-          className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-5"
-        >
+        {/* Scroll-Drawn Blueprint Section Header (GSAP ScrollTrigger) */}
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-5">
           <div>
             <div className="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-[#E84A1A] mb-1.5">
               SECTION 01 // ROLE COMPARTMENTS
             </div>
-            <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#141413] tracking-tight">
-              Verified Systems & Architecture Schematics
-            </h2>
+            <div className="overflow-hidden">
+              <h2
+                data-bp-mask
+                className="font-display text-2xl sm:text-3xl font-bold text-[#141413] tracking-tight"
+              >
+                Verified Systems & Architecture Schematics
+              </h2>
+            </div>
           </div>
           <p className="text-sm text-[#57554E] max-w-md">
-            Filter by DevOps, SRE, or DevSecOps track. Select any system card to inspect its interactive 2.5D schematic and repository proof.
+            Filter by DevOps, SRE, or DevSecOps track. Select any system card to inspect its interactive 2.5D/3D schematic and repository proof.
           </p>
-        </motion.div>
+        </div>
 
-        <motion.div
-          variants={blueprintLineVariants}
-          initial="hidden"
-          whileInView="visible"
-          viewport={VIEWPORT_ONCE}
-          style={{ transformOrigin: 'left' }}
+        <div
+          data-bp-line
           className="h-px bg-[#D6D3C9] w-full mb-6"
         />
 

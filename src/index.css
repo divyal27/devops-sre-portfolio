@@ -10,7 +10,6 @@
 
 @layer base {
   html {
-    scroll-behavior: smooth;
     background-color: #F4F3EE;
     color: #141413;
   }

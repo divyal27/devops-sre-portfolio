@@ -92,47 +92,39 @@ export default function TeamOpsSection() {
   return (
     <section id="team-ops" className="border-b border-[#D6D3C9] py-12 sm:py-16">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <motion.div
-          initial={{ opacity: 0, y: 12 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={VIEWPORT_ONCE}
-          transition={{ duration: 0.36, ease: EASE_OUT }}
-          className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-5"
-        >
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-5">
           <div>
             <div className="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-[#E84A1A] mb-1.5">
               SECTION 03 // TEAM OPERATIONS & COLLABORATION
             </div>
-            <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#141413] tracking-tight">
-              Production Team Workflow & Engineering Communication
-            </h2>
+            <div className="overflow-hidden">
+              <h2
+                data-bp-mask
+                className="font-display text-2xl sm:text-3xl font-bold text-[#141413] tracking-tight"
+              >
+                Production Team Workflow & Engineering Communication
+              </h2>
+            </div>
           </div>
           <p className="text-sm text-[#57554E] max-w-md">
             Built for cross-functional engineering squads using Jira, Linear, Slack, GitHub PR workflows, runbooks, and blameless postmortems.
           </p>
-        </motion.div>
+        </div>
 
-        <motion.div
-          variants={blueprintLineVariants}
-          initial="hidden"
-          whileInView="visible"
-          viewport={VIEWPORT_ONCE}
-          style={{ transformOrigin: 'left' }}
+        <div
+          data-bp-line
           className="h-px bg-[#D6D3C9] w-full mb-8"
         />
 
-        {/* Workflow & Collaboration Tool Grid */}
-        <motion.div
-          variants={cardStaggerContainer}
-          initial="hidden"
-          whileInView="visible"
-          viewport={VIEWPORT_ONCE}
+        {/* Workflow & Collaboration Tool Grid (GSAP Staggered) */}
+        <div
+          data-bp-stagger-group
           className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 border border-[#D6D3C9] bg-[#FAF9F5] mb-8"
         >
           {WORKFLOW_TOOLS.map((tool) => (
-            <motion.div
+            <div
               key={tool.name}
-              variants={cardStaggerItem}
+              data-bp-stagger-item
               className="p-5 border-b border-r border-[#D6D3C9] flex flex-col gap-1.5 hover:bg-[#F4F3EE]/60 transition-colors"
             >
               <div className="flex items-center justify-between gap-2">
@@ -146,9 +138,9 @@ export default function TeamOpsSection() {
               <p className="text-xs text-[#57554E] leading-relaxed">
                 {tool.detail}
               </p>
-            </motion.div>
+            </div>
           ))}
-        </motion.div>
+        </div>
 
         {/* Engineering Communication — Slide-Down Expanders */}
         <div className="border border-[#D6D3C9] bg-[#FAF9F5] divide-y divide-[#D6D3C9]">

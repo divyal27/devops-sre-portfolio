@@ -453,6 +453,7 @@ export default function SentinelOps3DViewer({
   return (
     <div
       ref={mountRef}
+      data-lenis-prevent
       className="w-full h-[360px] sm:h-[420px] bg-[#FAF9F5] relative cursor-grab active:cursor-grabbing"
       aria-label="Interactive 3D Swiss CAD SentinelOps Architecture"
     />

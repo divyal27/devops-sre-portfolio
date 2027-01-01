@@ -35,6 +35,7 @@ export default function ResumeModal({ isOpen, onClose }) {
       aria-labelledby="resume-modal-title"
     >
       <div
+        data-lenis-prevent
         onClick={(e) => e.stopPropagation()}
         className="w-full max-w-3xl bg-[#FAF9F5] border border-[#141413] max-h-[92vh] flex flex-col"
       >

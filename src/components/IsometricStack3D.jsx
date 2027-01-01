@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion';
 import { SPRING_TILT, EASE_OUT } from '../utils/motion';
+import { useSmoothScroll } from '../context/SmoothScrollContext';
 
 const STACK_LAYERS = [
   {
@@ -30,6 +31,7 @@ const STACK_LAYERS = [
 ];
 
 export default function IsometricStack3D({ activeTrack, onSelectTrack }) {
+  const { scrollTo } = useSmoothScroll();
   const containerRef = useRef(null);
   const [hoveredId, setHoveredId] = useState(null);
   const [finePointer, setFinePointer] = useState(false);
@@ -66,10 +68,7 @@ export default function IsometricStack3D({ activeTrack, onSelectTrack }) {
 
   const handleLayerClick = (trackId) => {
     onSelectTrack(trackId);
-    const el = document.getElementById('projects');
-    if (el) {
-      el.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', block: 'start' });
-    }
+    scrollTo('#projects');
   };
 
   return (

@@ -12,6 +12,8 @@ import { toast } from 'sonner';
 import { profile } from '../data/profile';
 import { GithubIcon, LinkedinIcon } from './BrandIcons';
 import IsometricStack3D from './IsometricStack3D';
+import MagneticButton from './MagneticButton';
+import { HeroTelemetryTick } from './TelemetryTick';
 import { slideDownReveal, blueprintLineVariants, EASE_OUT } from '../utils/motion';
 
 export default function Hero({ onOpenResume, activeTrack, onSelectTrack }) {
@@ -28,10 +30,12 @@ export default function Hero({ onOpenResume, activeTrack, onSelectTrack }) {
     }
   };
 
+  const nameParts = profile.name.split(' ');
+
   return (
     <section id="top" className="border-b border-[#D6D3C9] blueprint-grid">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
-        {/* Top Metadata Strip */}
+        {/* Top Metadata Strip with Live Monospace Telemetry Tick */}
         <motion.div
           variants={slideDownReveal}
           initial="hidden"
@@ -52,9 +56,7 @@ export default function Hero({ onOpenResume, activeTrack, onSelectTrack }) {
               {profile.location}
             </span>
           </div>
-          <div className="text-[#7A776E]">
-            DOC-REV 2027.03 · 10 VERIFIED SYSTEMS
-          </div>
+          <HeroTelemetryTick />
         </motion.div>
 
         {/* Animated Blueprint Divider */}
@@ -69,87 +71,104 @@ export default function Hero({ onOpenResume, activeTrack, onSelectTrack }) {
         {/* Main Identity + Interactive 3D Isometric Stack */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 py-8 items-center">
           <div className="lg:col-span-7 space-y-5">
-            <motion.p
-              variants={slideDownReveal}
-              initial="hidden"
-              animate="visible"
-              custom={0.06}
-              className="font-mono text-xs sm:text-sm font-semibold uppercase tracking-[0.14em] text-[#E84A1A]"
-            >
-              {profile.rolesDisplay}
-            </motion.p>
-
-            {/* Masked Slide-Down Display Title */}
             <div className="overflow-hidden">
-              <motion.h1
-                initial={{ opacity: 0, y: -24 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.45, delay: 0.1, ease: EASE_OUT }}
-                className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-[#141413] leading-[1.04]"
+              <motion.p
+                initial={{ opacity: 0, y: '105%' }}
+                animate={{ opacity: 1, y: '0%' }}
+                transition={{ duration: 0.42, delay: 0.05, ease: EASE_OUT }}
+                className="font-mono text-xs sm:text-sm font-semibold uppercase tracking-[0.14em] text-[#E84A1A]"
               >
-                {profile.name}
-              </motion.h1>
+                {profile.rolesDisplay}
+              </motion.p>
             </div>
 
+            {/* Crisp Split-Line Masked Drafting Reveal */}
+            <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-[#141413] leading-[1.04] flex flex-wrap gap-x-3.5">
+              {nameParts.map((word, idx) => (
+                <span key={word} className="overflow-hidden inline-block pb-1">
+                  <motion.span
+                    initial={{ opacity: 0, y: '105%' }}
+                    animate={{ opacity: 1, y: '0%' }}
+                    transition={{
+                      duration: 0.5,
+                      delay: 0.1 + idx * 0.08,
+                      ease: EASE_OUT,
+                    }}
+                    className="inline-block"
+                  >
+                    {word}
+                  </motion.span>
+                </span>
+              ))}
+            </h1>
+
             <motion.p
               variants={slideDownReveal}
               initial="hidden"
               animate="visible"
-              custom={0.16}
+              custom={0.18}
               className="text-base sm:text-lg text-[#57554E] max-w-xl leading-relaxed"
             >
               {profile.positioning}
             </motion.p>
 
-            {/* Recruiter Fast-Track Action Row */}
+            {/* Recruiter Fast-Track Action Row with Subtle Magnetic CTAs */}
             <motion.div
               variants={slideDownReveal}
               initial="hidden"
               animate="visible"
-              custom={0.22}
+              custom={0.24}
               className="pt-2 space-y-2.5 max-w-xl"
             >
               <div className="flex flex-wrap gap-2">
-                <button
-                  type="button"
-                  onClick={onOpenResume}
-                  className="tactile-press flex-1 min-w-[190px] inline-flex items-center justify-center gap-2 px-4 py-3 bg-[#E84A1A] text-[#FAF9F5] font-mono text-xs font-semibold tracking-wide hover:bg-[#CF3D11]"
-                >
-                  <FileText className="w-4 h-4" aria-hidden="true" />
-                  <span>VIEW / PRINT RESUME</span>
-                </button>
+                <MagneticButton className="flex-1 min-w-[190px]">
+                  <button
+                    type="button"
+                    onClick={onOpenResume}
+                    className="tactile-press w-full inline-flex items-center justify-center gap-2 px-4 py-3 bg-[#E84A1A] text-[#FAF9F5] font-mono text-xs font-semibold tracking-wide hover:bg-[#CF3D11]"
+                  >
+                    <FileText className="w-4 h-4" aria-hidden="true" />
+                    <span>VIEW / PRINT RESUME</span>
+                  </button>
+                </MagneticButton>
 
-                <a
-                  href={profile.resumeTexUrl}
-                  download="Divyal_Padalkar_Resume.tex"
-                  title="Download LaTeX Resume Source (.tex)"
-                  aria-label="Download LaTeX Resume Source"
-                  className="tactile-press hit44 inline-flex items-center justify-center px-3.5 py-3 bg-[#FAF9F5] border border-[#141413] text-[#141413] hover:bg-[#141413] hover:text-[#FAF9F5]"
-                >
-                  <Download className="w-4 h-4" aria-hidden="true" />
-                </a>
+                <MagneticButton strength={3}>
+                  <a
+                    href={profile.resumeTexUrl}
+                    download="Divyal_Padalkar_Resume.tex"
+                    title="Download LaTeX Resume Source (.tex)"
+                    aria-label="Download LaTeX Resume Source"
+                    className="tactile-press hit44 inline-flex items-center justify-center px-3.5 py-3 bg-[#FAF9F5] border border-[#141413] text-[#141413] hover:bg-[#141413] hover:text-[#FAF9F5]"
+                  >
+                    <Download className="w-4 h-4" aria-hidden="true" />
+                  </a>
+                </MagneticButton>
 
-                <a
-                  href={profile.github}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="tactile-press inline-flex items-center justify-center gap-1.5 px-3.5 py-3 bg-[#FAF9F5] border border-[#D6D3C9] hover:border-[#141413] text-[#141413] font-mono text-xs font-medium"
-                >
-                  <GithubIcon className="w-3.5 h-3.5" />
-                  <span>GitHub</span>
-                  <ArrowUpRight className="w-3 h-3 text-[#7A776E]" aria-hidden="true" />
-                </a>
+                <MagneticButton strength={3}>
+                  <a
+                    href={profile.github}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="tactile-press inline-flex items-center justify-center gap-1.5 px-3.5 py-3 bg-[#FAF9F5] border border-[#D6D3C9] hover:border-[#141413] text-[#141413] font-mono text-xs font-medium"
+                  >
+                    <GithubIcon className="w-3.5 h-3.5" />
+                    <span>GitHub</span>
+                    <ArrowUpRight className="w-3 h-3 text-[#7A776E]" aria-hidden="true" />
+                  </a>
+                </MagneticButton>
 
-                <a
-                  href={profile.linkedin}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="tactile-press inline-flex items-center justify-center gap-1.5 px-3.5 py-3 bg-[#FAF9F5] border border-[#D6D3C9] hover:border-[#141413] text-[#141413] font-mono text-xs font-medium"
-                >
-                  <LinkedinIcon className="w-3.5 h-3.5" />
-                  <span>LinkedIn</span>
-                  <ArrowUpRight className="w-3 h-3 text-[#7A776E]" aria-hidden="true" />
-                </a>
+                <MagneticButton strength={3}>
+                  <a
+                    href={profile.linkedin}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="tactile-press inline-flex items-center justify-center gap-1.5 px-3.5 py-3 bg-[#FAF9F5] border border-[#D6D3C9] hover:border-[#141413] text-[#141413] font-mono text-xs font-medium"
+                  >
+                    <LinkedinIcon className="w-3.5 h-3.5" />
+                    <span>LinkedIn</span>
+                    <ArrowUpRight className="w-3 h-3 text-[#7A776E]" aria-hidden="true" />
+                  </a>
+                </MagneticButton>
               </div>
 
               <button
@@ -204,7 +223,7 @@ export default function Hero({ onOpenResume, activeTrack, onSelectTrack }) {
           </motion.div>
         </div>
 
-        {/* Verified Internship Telemetry Strip */}
+        {/* Verified Telemetry Strip */}
         <motion.div
           variants={slideDownReveal}
           initial="hidden"

@@ -1,8 +1,11 @@
 import React from 'react';
 import { FileText, ArrowUpRight } from 'lucide-react';
 import { profile } from '../data/profile';
+import { useSmoothScroll } from '../context/SmoothScrollContext';
 
 export default function TopSpecBar({ onOpenResume }) {
+  const { scrollTo } = useSmoothScroll();
+
   const navItems = [
     { href: '#projects', label: '01 / SYSTEMS' },
     { href: '#skills', label: '02 / SKILLS' },
@@ -11,11 +14,17 @@ export default function TopSpecBar({ onOpenResume }) {
     { href: '#credentials', label: '05 / CREDENTIALS' },
   ];
 
+  const handleAnchor = (e, href) => {
+    e.preventDefault();
+    scrollTo(href);
+  };
+
   return (
     <header className="sticky top-0 z-40 bg-[#F4F3EE]/95 backdrop-blur-sm border-b border-[#D6D3C9]">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-14 flex items-center justify-between gap-4">
         <a
           href="#top"
+          onClick={(e) => handleAnchor(e, '#top')}
           className="flex items-center gap-2.5 text-[#141413] hover:text-[#E84A1A] transition-colors shrink-0"
         >
           <span
@@ -35,6 +44,7 @@ export default function TopSpecBar({ onOpenResume }) {
             <a
               key={item.href}
               href={item.href}
+              onClick={(e) => handleAnchor(e, item.href)}
               className="px-2 py-1.5 font-mono text-[11px] font-medium tracking-wide text-[#57554E] hover:text-[#141413] hover:bg-[#ECEAE2] transition-colors"
             >
               {item.label}

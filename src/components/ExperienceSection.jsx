@@ -1,53 +1,34 @@
 import React from 'react';
-import { motion } from 'framer-motion';
 import { profile } from '../data/profile';
-import {
-  VIEWPORT_ONCE,
-  blueprintLineVariants,
-  EASE_OUT,
-  cardStaggerContainer,
-  cardStaggerItem,
-} from '../utils/motion';
 
 export default function ExperienceSection() {
   return (
     <section id="experience" className="border-b border-[#D6D3C9] py-12 sm:py-16 bg-[#FAF9F5]">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <motion.div
-          initial={{ opacity: 0, y: 12 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={VIEWPORT_ONCE}
-          transition={{ duration: 0.36, ease: EASE_OUT }}
-          className="mb-5"
-        >
+        <div className="mb-5">
           <div className="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-[#E84A1A] mb-1.5">
             SECTION 04 // EXPERIENCE & EDUCATION
           </div>
-          <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#141413] tracking-tight">
-            Verified Work History & Education
-          </h2>
-        </motion.div>
+          <div className="overflow-hidden">
+            <h2
+              data-bp-mask
+              className="font-display text-2xl sm:text-3xl font-bold text-[#141413] tracking-tight"
+            >
+              Verified Work History & Education
+            </h2>
+          </div>
+        </div>
 
-        <motion.div
-          variants={blueprintLineVariants}
-          initial="hidden"
-          whileInView="visible"
-          viewport={VIEWPORT_ONCE}
-          style={{ transformOrigin: 'left' }}
+        <div
+          data-bp-line
           className="h-px bg-[#D6D3C9] w-full mb-8"
         />
 
-        <motion.div
-          variants={cardStaggerContainer}
-          initial="hidden"
-          whileInView="visible"
-          viewport={VIEWPORT_ONCE}
-          className="space-y-4"
-        >
+        <div data-bp-stagger-group className="space-y-4">
           {profile.experience.map((exp) => (
-            <motion.div
+            <div
               key={exp.id}
-              variants={cardStaggerItem}
+              data-bp-stagger-item
               className="border border-[#D6D3C9] bg-[#F4F3EE]/35 grid grid-cols-1 lg:grid-cols-12"
             >
               <div className="lg:col-span-4 p-5 border-b lg:border-b-0 lg:border-r border-[#D6D3C9] bg-[#F4F3EE]/70 flex flex-col justify-between gap-3">
@@ -105,12 +86,12 @@ export default function ExperienceSection() {
                   ))}
                 </ul>
               </div>
-            </motion.div>
+            </div>
           ))}
 
           {/* Education Spec Row */}
-          <motion.div
-            variants={cardStaggerItem}
+          <div
+            data-bp-stagger-item
             className="border border-[#D6D3C9] bg-[#FAF9F5] p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
           >
             <div>
@@ -127,8 +108,8 @@ export default function ExperienceSection() {
               </span>
               <span>{profile.education.location}</span>
             </div>
-          </motion.div>
-        </motion.div>
+          </div>
+        </div>
       </div>
     </section>
   );

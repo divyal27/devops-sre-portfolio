@@ -29,32 +29,27 @@ export default function SkillsMatrix({ onSelectProject }) {
   return (
     <section id="skills" className="border-b border-[#D6D3C9] py-12 sm:py-16 bg-[#FAF9F5]">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <motion.div
-          initial={{ opacity: 0, y: 12 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={VIEWPORT_ONCE}
-          transition={{ duration: 0.36, ease: EASE_OUT }}
-          className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-5"
-        >
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-5">
           <div>
             <div className="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-[#E84A1A] mb-1.5">
               SECTION 02 // PROOF-BACKED CAPABILITIES
             </div>
-            <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#141413] tracking-tight">
-              Domain-Grouped Skills Matrix
-            </h2>
+            <div className="overflow-hidden">
+              <h2
+                data-bp-mask
+                className="font-display text-2xl sm:text-3xl font-bold text-[#141413] tracking-tight"
+              >
+                Domain-Grouped Skills Matrix
+              </h2>
+            </div>
           </div>
           <p className="text-sm text-[#57554E] max-w-md">
             No arbitrary percentages. Click any tool across CI/CD, AWS, Kubernetes, Observability, Security, Linux, or Team Ops to inspect the repositories using it.
           </p>
-        </motion.div>
+        </div>
 
-        <motion.div
-          variants={blueprintLineVariants}
-          initial="hidden"
-          whileInView="visible"
-          viewport={VIEWPORT_ONCE}
-          style={{ transformOrigin: 'left' }}
+        <div
+          data-bp-line
           className="h-px bg-[#D6D3C9] w-full mb-6"
         />
 
@@ -120,18 +115,15 @@ export default function SkillsMatrix({ onSelectProject }) {
           )}
         </AnimatePresence>
 
-        {/* 7-Domain Responsive Blueprint Grid */}
-        <motion.div
-          variants={cardStaggerContainer}
-          initial="hidden"
-          whileInView="visible"
-          viewport={VIEWPORT_ONCE}
+        {/* 7-Domain Responsive Blueprint Grid (GSAP Staggered) */}
+        <div
+          data-bp-stagger-group
           className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 border border-[#D6D3C9] bg-[#F4F3EE]/40"
         >
           {skillDomains.map((group) => (
-            <motion.div
+            <div
               key={group.id}
-              variants={cardStaggerItem}
+              data-bp-stagger-item
               className="p-5 border-b border-r border-[#D6D3C9] flex flex-col gap-3.5 bg-[#FAF9F5]"
             >
               <div className="flex items-center justify-between border-b border-[#D6D3C9] pb-2">
@@ -175,9 +167,9 @@ export default function SkillsMatrix({ onSelectProject }) {
                   );
                 })}
               </div>
-            </motion.div>
+            </div>
           ))}
-        </motion.div>
+        </div>
       </div>
     </section>
   );
