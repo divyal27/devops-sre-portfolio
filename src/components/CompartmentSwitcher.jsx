@@ -6,7 +6,7 @@ import {
   useSpring,
   useTransform,
 } from 'framer-motion';
-import { ArrowUpRight, Cpu } from 'lucide-react';
+import { ArrowUpRight, Cpu, Box, PlayCircle } from 'lucide-react';
 import { COMPARTMENTS, projects } from '../data/projects';
 import { GithubIcon } from './BrandIcons';
 import {
@@ -166,6 +166,140 @@ function TiltSpecCard({ project, onSelectProject, finePointer, reducedMotion }) 
   );
 }
 
+function projectMatchesTrack(project, track) {
+  if (track === 'all') return true;
+  if (Array.isArray(project.tracks)) return project.tracks.includes(track);
+  return project.track === track;
+}
+
+function FlagshipSpecCard({ project, onSelectProject }) {
+  return (
+    <motion.article
+      layout
+      initial={{ opacity: 0, y: 12, scale: 0.99 }}
+      animate={{ opacity: 1, y: 0, scale: 1 }}
+      exit={{ opacity: 0, scale: 0.98 }}
+      transition={{ duration: 0.3, ease: EASE_OUT }}
+      className="group relative bg-[#FAF9F5] border-2 border-[#141413] spec-card-depth mb-6"
+    >
+      {/* Safety Orange Corner Registration Marks */}
+      <span aria-hidden="true" className="absolute -top-0.5 -left-0.5 w-3 h-3 border-t-2 border-l-2 border-[#E84A1A] pointer-events-none" />
+      <span aria-hidden="true" className="absolute -top-0.5 -right-0.5 w-3 h-3 border-t-2 border-r-2 border-[#E84A1A] pointer-events-none" />
+      <span aria-hidden="true" className="absolute -bottom-0.5 -left-0.5 w-3 h-3 border-b-2 border-l-2 border-[#E84A1A] pointer-events-none" />
+      <span aria-hidden="true" className="absolute -bottom-0.5 -right-0.5 w-3 h-3 border-b-2 border-r-2 border-[#E84A1A] pointer-events-none" />
+
+      {/* Top Spec Header */}
+      <div className="px-5 py-2.5 bg-[#141413] text-[#FAF9F5] flex flex-wrap items-center justify-between gap-2 font-mono text-[11px]">
+        <div className="flex flex-wrap items-center gap-2.5">
+          <span className="px-2 py-0.5 bg-[#E84A1A] text-[#FAF9F5] font-bold tracking-wider">
+            {project.trackCode}
+          </span>
+          <span className="text-[#D6D3C9]">{project.code} // PINNED ACROSS DEVOPS · SRE · DEVSECOPS</span>
+        </div>
+        <span className="inline-flex items-center gap-1.5 text-[#FAF9F5] font-semibold">
+          <Box className="w-3.5 h-3.5 text-[#E84A1A]" aria-hidden="true" />
+          <span>INTERACTIVE 3D CAD + INCIDENT SIMULATOR</span>
+        </span>
+      </div>
+
+      {/* Main Content */}
+      <div className="p-5 sm:p-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div className="lg:col-span-8 space-y-3">
+          <h3 className="font-display text-2xl sm:text-3xl font-bold text-[#141413] leading-tight group-hover:text-[#E84A1A] transition-colors">
+            <button
+              type="button"
+              onClick={() => onSelectProject(project)}
+              className="text-left focus:outline-none"
+            >
+              {project.title}
+            </button>
+          </h3>
+
+          {project.tagline && (
+            <p className="font-mono text-xs sm:text-sm text-[#E84A1A] font-medium">
+              &ldquo;{project.tagline}&rdquo;
+            </p>
+          )}
+
+          <p className="text-sm text-[#57554E] leading-relaxed">
+            {project.oneLiner}
+          </p>
+
+          {/* Tech Stack Tags */}
+          <div className="flex flex-wrap gap-1.5 pt-1">
+            {project.techStack.slice(0, 12).map((tool) => (
+              <span
+                key={tool}
+                className="px-2 py-0.5 bg-[#ECEAE2]/80 border border-[#D6D3C9] font-mono text-[11px] text-[#141413]"
+              >
+                {tool}
+              </span>
+            ))}
+            {project.techStack.length > 12 && (
+              <span className="px-2 py-0.5 font-mono text-[11px] text-[#7A776E]">
+                +{project.techStack.length - 12} more
+              </span>
+            )}
+          </div>
+        </div>
+
+        {/* Metrics & CTAs */}
+        <div className="lg:col-span-4 flex flex-col justify-between gap-4">
+          <div className="grid grid-cols-3 gap-2">
+            {project.metrics.map((m) => (
+              <div key={m.label} className="p-2.5 bg-[#F4F3EE] border border-[#D6D3C9]">
+                <div className="font-mono text-[9px] uppercase text-[#7A776E] truncate">
+                  {m.label}
+                </div>
+                <div className="font-mono text-xs font-bold text-[#141413] mt-0.5">
+                  {m.value}
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <div className="flex flex-col gap-2">
+            <button
+              type="button"
+              onClick={() => onSelectProject(project)}
+              className="tactile-press w-full inline-flex items-center justify-center gap-2 px-4 py-3 bg-[#E84A1A] hover:bg-[#CF3D11] text-[#FAF9F5] font-mono text-xs font-semibold tracking-wide"
+            >
+              <Box className="w-4 h-4" aria-hidden="true" />
+              <span>LAUNCH 3D ARCHITECTURE & DRILL</span>
+              <span aria-hidden="true">→</span>
+            </button>
+
+            <div className="grid grid-cols-2 gap-2">
+              <a
+                href={project.repoUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="tactile-press inline-flex items-center justify-center gap-1.5 px-3 py-2 bg-[#FAF9F5] border border-[#141413] text-[#141413] hover:bg-[#141413] hover:text-[#FAF9F5] font-mono text-[11px] font-semibold"
+              >
+                <GithubIcon className="w-3.5 h-3.5" />
+                <span>GitHub Repo</span>
+                <ArrowUpRight className="w-3 h-3" aria-hidden="true" />
+              </a>
+
+              {project.actionsUrl && (
+                <a
+                  href={project.actionsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="tactile-press inline-flex items-center justify-center gap-1.5 px-3 py-2 bg-[#F4F3EE] border border-[#D6D3C9] hover:border-[#141413] text-[#141413] font-mono text-[11px] font-medium"
+                >
+                  <PlayCircle className="w-3.5 h-3.5 text-[#E84A1A]" aria-hidden="true" />
+                  <span>View CI/CD Runs</span>
+                </a>
+              )}
+            </div>
+          </div>
+        </div>
+      </div>
+    </motion.article>
+  );
+}
+
 export default function CompartmentSwitcher({
   activeTrack,
   onSelectTrack,
@@ -186,15 +320,14 @@ export default function CompartmentSwitcher({
 
   const counts = {
     all: projects.length,
-    devops: projects.filter((p) => p.track === 'devops').length,
-    sre: projects.filter((p) => p.track === 'sre').length,
-    devsecops: projects.filter((p) => p.track === 'devsecops').length,
+    devops: projects.filter((p) => projectMatchesTrack(p, 'devops')).length,
+    sre: projects.filter((p) => projectMatchesTrack(p, 'sre')).length,
+    devsecops: projects.filter((p) => projectMatchesTrack(p, 'devsecops')).length,
   };
 
-  const filteredProjects =
-    activeTrack === 'all'
-      ? projects
-      : projects.filter((p) => p.track === activeTrack);
+  const filteredProjects = projects.filter((p) => projectMatchesTrack(p, activeTrack));
+  const flagshipProject = filteredProjects.find((p) => p.isFlagship);
+  const standardProjects = filteredProjects.filter((p) => !p.isFlagship);
 
   return (
     <section id="projects" className="border-b border-[#D6D3C9] py-12 sm:py-16">
@@ -274,13 +407,21 @@ export default function CompartmentSwitcher({
           })}
         </div>
 
+        {/* Pinned Flagship Featured Card */}
+        {flagshipProject && (
+          <FlagshipSpecCard
+            project={flagshipProject}
+            onSelectProject={onSelectProject}
+          />
+        )}
+
         {/* Blueprint Project Grid with Smooth Layout Reflow */}
         <motion.div
           layout
           className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"
         >
           <AnimatePresence mode="popLayout">
-            {filteredProjects.map((project) => (
+            {standardProjects.map((project) => (
               <TiltSpecCard
                 key={project.id}
                 project={project}

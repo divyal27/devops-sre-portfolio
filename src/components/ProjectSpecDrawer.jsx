@@ -1,8 +1,9 @@
 import React, { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { X, ArrowUpRight, ShieldAlert, Layers, ChevronDown } from 'lucide-react';
+import { X, ArrowUpRight, ShieldAlert, Layers, ChevronDown, PlayCircle } from 'lucide-react';
 import { GithubIcon } from './BrandIcons';
 import ArchitectureSchematic from './ArchitectureSchematic';
+import SentinelOpsViewport from './SentinelOpsViewport';
 import { EASE_DRAWER, EASE_OUT, SPRING_ACCORDION } from '../utils/motion';
 
 export default function ProjectSpecDrawer({ project, onClose }) {
@@ -69,6 +70,11 @@ export default function ProjectSpecDrawer({ project, onClose }) {
                 >
                   {project.title}
                 </h2>
+                {project.tagline && (
+                  <p className="font-mono text-xs text-[#E84A1A] mt-1">
+                    &ldquo;{project.tagline}&rdquo;
+                  </p>
+                )}
               </div>
 
               <button
@@ -97,16 +103,30 @@ export default function ProjectSpecDrawer({ project, onClose }) {
                   ))}
                 </div>
 
-                <a
-                  href={project.repoUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="tactile-press inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-[#E84A1A] text-[#FAF9F5] font-mono text-xs font-semibold tracking-wide hover:bg-[#CF3D11] shrink-0"
-                >
-                  <GithubIcon className="w-4 h-4" />
-                  <span>VIEW GITHUB REPO</span>
-                  <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
-                </a>
+                <div className="flex flex-wrap items-center gap-2 shrink-0">
+                  {project.actionsUrl && (
+                    <a
+                      href={project.actionsUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="tactile-press inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 bg-[#FAF9F5] border border-[#141413] text-[#141413] hover:bg-[#141413] hover:text-[#FAF9F5] font-mono text-xs font-semibold tracking-wide"
+                    >
+                      <PlayCircle className="w-4 h-4 text-[#E84A1A]" aria-hidden="true" />
+                      <span>VIEW CI/CD RUNS</span>
+                      <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+                    </a>
+                  )}
+                  <a
+                    href={project.repoUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="tactile-press inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-[#E84A1A] text-[#FAF9F5] font-mono text-xs font-semibold tracking-wide hover:bg-[#CF3D11]"
+                  >
+                    <GithubIcon className="w-4 h-4" />
+                    <span>VIEW GITHUB REPO</span>
+                    <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+                  </a>
+                </div>
               </div>
 
               {/* Executive Spec: Problem -> Built -> Proof */}
@@ -137,11 +157,15 @@ export default function ProjectSpecDrawer({ project, onClose }) {
                 </div>
               </div>
 
-              {/* Animated 2.5D Interactive Architecture Schematic */}
-              <ArchitectureSchematic
-                schematic={project.schematic}
-                projectId={project.id}
-              />
+              {/* Interactive 3D CAD Viewport (SentinelOps) OR 2.5D Architecture Schematic */}
+              {project.has3DViewer && project.architecture3D ? (
+                <SentinelOpsViewport architecture3D={project.architecture3D} />
+              ) : (
+                <ArchitectureSchematic
+                  schematic={project.schematic}
+                  projectId={project.id}
+                />
+              )}
 
               {/* Tech Stack Breakdown */}
               <div>

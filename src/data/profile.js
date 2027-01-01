@@ -25,8 +25,8 @@ export const profile = {
     {
       code: 'S-02',
       label: 'Verified Systems',
-      value: '09',
-      detail: 'Open-source repositories across DevOps (2), SRE (4), and DevSecOps (3)',
+      value: '10',
+      detail: '1 Flagship End-to-End platform + 9 repositories across DevOps, SRE & DevSecOps',
       source: 'github.com/divyal27',
     },
     {

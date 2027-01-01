@@ -7,24 +7,24 @@ const STACK_LAYERS = [
     id: 'devsecops',
     code: '03 / DEVSECOPS',
     title: 'Security & Zero-Trust Mesh',
-    sub: 'Cosign · Kyverno · Vault PKI · Istio · Falco',
-    count: '03',
+    sub: 'SentinelOps · Cosign · Kyverno · Vault · Falco',
+    count: '04',
     baseY: 56,
   },
   {
     id: 'sre',
     code: '02 / SRE',
     title: 'Observability & Auto-Remediation',
-    sub: 'OTel · Prometheus · SLOs · KEDA · SSM',
-    count: '04',
+    sub: 'SentinelOps · OTel · Prometheus · SLOs · KEDA',
+    count: '05',
     baseY: 144,
   },
   {
     id: 'devops',
     code: '01 / DEVOPS',
     title: 'Cloud IaC & GitOps Delivery',
-    sub: 'AWS EKS · Terraform · ArgoCD · Ephemeral PRs',
-    count: '02',
+    sub: 'SentinelOps · AWS EKS · Terraform · Argo CD',
+    count: '03',
     baseY: 232,
   },
 ];
@@ -245,7 +245,7 @@ export default function IsometricStack3D({ activeTrack, onSelectTrack }) {
           <span>CI/CD & TELEMETRY SIGNAL</span>
         </span>
         <span className="text-[#141413] font-medium">
-          {hoveredId ? `TARGET: ${hoveredId.toUpperCase()}` : '09 VERIFIED REPOS'}
+          {hoveredId ? `TARGET: ${hoveredId.toUpperCase()}` : '10 VERIFIED REPOS'}
         </span>
       </div>
     </div>

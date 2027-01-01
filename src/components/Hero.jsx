@@ -53,7 +53,7 @@ export default function Hero({ onOpenResume, activeTrack, onSelectTrack }) {
             </span>
           </div>
           <div className="text-[#7A776E]">
-            DOC-REV 2027.02 · 09 VERIFIED SYSTEMS
+            DOC-REV 2027.03 · 10 VERIFIED SYSTEMS
           </div>
         </motion.div>
 
