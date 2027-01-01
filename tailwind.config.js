@@ -10,13 +10,13 @@ export default {
         paper: {
           canvas: '#F4F3EE',
           surface: '#FAF9F5',
-          inset: '#ECEAE2',
-          grid: '#D6D3C9',
+          recessed: '#EAE7DF',
+          rule: 'rgba(17, 17, 16, 0.12)',
         },
         ink: {
-          primary: '#141413',
-          secondary: '#57554E',
-          muted: '#7A776E',
+          primary: '#111110',
+          secondary: '#5A5852',
+          muted: '#7B7870',
         },
         signal: {
           orange: '#E84A1A',

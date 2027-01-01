@@ -3,6 +3,13 @@
 @tailwind utilities;
 
 :root {
+  --paper-canvas: #F4F3EE;
+  --paper-surface: #FAF9F5;
+  --paper-recessed: #EAE7DF;
+  --ink-primary: #111110;
+  --ink-secondary: #5A5852;
+  --rule-hairline: rgba(17, 17, 16, 0.12);
+  --signal-orange: #E84A1A;
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
   --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
@@ -10,25 +17,37 @@
 
 @layer base {
   html {
-    background-color: #F4F3EE;
-    color: #141413;
+    background-color: var(--paper-canvas);
+    color: var(--ink-primary);
   }
 
   body {
     margin: 0;
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-    background-color: #F4F3EE;
-    color: #141413;
+    background-color: var(--paper-canvas);
+    color: var(--ink-primary);
     overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
   }
 }
 
-/* Subtle Swiss Blueprint Hairline Grid */
+/* Subtle drafting grid strictly for technical schematic viewports */
 .blueprint-grid {
   background-image:
-    linear-gradient(to right, rgba(214, 211, 201, 0.45) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(214, 211, 201, 0.45) 1px, transparent 1px);
-  background-size: 32px 32px;
+    linear-gradient(to right, rgba(17, 17, 16, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(17, 17, 16, 0.055) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+/* Hairline editorial rule utility */
+.hairline-b {
+  border-bottom: 1px solid rgba(17, 17, 16, 0.12);
+}
+.hairline-t {
+  border-top: 1px solid rgba(17, 17, 16, 0.12);
+}
+.hairline-border {
+  border: 1px solid rgba(17, 17, 16, 0.12);
 }
 
 /* Ghost Studio minimum 44px touch target utility */
@@ -48,46 +67,47 @@
 
 /* Tactile Swiss mechanical press feedback (120ms ease-out) */
 .tactile-press {
-  transition: transform 120ms var(--ease-out), background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+  transition: transform 120ms var(--ease-out), background-color 160ms ease, border-color 160ms ease, color 160ms ease;
 }
 .tactile-press:active {
   transform: scale(0.985);
 }
 
-/* Layered paper-depth offset lift for spec cards (hover-gated for fine pointers) */
-.spec-card-depth {
-  box-shadow: 0 1px 0 0 rgba(20, 20, 19, 0.08);
-  transition: box-shadow 220ms var(--ease-out), border-color 180ms ease;
+/* Refined architectural elevation on hover (no cartoonish wobble) */
+.editorial-card {
+  border: 1px solid rgba(17, 17, 16, 0.12);
+  background-color: #FAF9F5;
+  transition: transform 220ms var(--ease-out), border-color 180ms ease, box-shadow 220ms var(--ease-out);
 }
 @media (hover: hover) and (pointer: fine) {
-  .spec-card-depth:hover {
-    box-shadow: 5px 5px 0 0 rgba(20, 20, 19, 0.14);
+  .editorial-card:hover {
+    transform: translateY(-2px);
+    border-color: rgba(17, 17, 16, 0.32);
+    box-shadow: 0 8px 24px -16px rgba(17, 17, 16, 0.18);
   }
 }
 
-/* Mechanical Swiss hairline focus ring */
+/* Keyboard focus ring */
 :focus-visible {
   outline: 2px solid #E84A1A;
   outline-offset: 2px;
 }
 
-/* Clean custom scrollbar */
+/* Quiet custom scrollbar */
 ::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
+  width: 7px;
+  height: 7px;
 }
 ::-webkit-scrollbar-track {
   background: #F4F3EE;
-  border-left: 1px solid #D6D3C9;
 }
 ::-webkit-scrollbar-thumb {
-  background: #B8B4A8;
+  background: rgba(17, 17, 16, 0.22);
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #141413;
+  background: #111110;
 }
 
-/* Hide horizontal scrollbar on tab rail */
 .no-scrollbar {
   scrollbar-width: none;
   -ms-overflow-style: none;
@@ -96,7 +116,6 @@
   display: none;
 }
 
-/* Respect OS Reduced Motion (WCAG 2.3 / Ghost Studio rule) */
 @media (prefers-reduced-motion: reduce) {
   *, ::before, ::after {
     animation-duration: 0.01ms !important;
@@ -106,7 +125,6 @@
   }
 }
 
-/* Print Styles for 1-Page ATS Resume */
 @media print {
   body * {
     visibility: hidden;

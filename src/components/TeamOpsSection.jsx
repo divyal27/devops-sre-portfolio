@@ -1,20 +1,13 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ChevronDown, GitPullRequest, MessageSquare, ClipboardList, BookOpenCheck } from 'lucide-react';
-import {
-  VIEWPORT_ONCE,
-  blueprintLineVariants,
-  EASE_OUT,
-  SPRING_ACCORDION,
-  cardStaggerContainer,
-  cardStaggerItem,
-} from '../utils/motion';
+import { ChevronDown } from 'lucide-react';
+import { EASE_OUT, SPRING_ACCORDION } from '../utils/motion';
 
 const WORKFLOW_TOOLS = [
   {
     name: 'Jira',
     role: 'Sprint & Incident Tracking',
-    detail: 'Scoped infrastructure tickets, automated PR-to-In-Review transitions, and severity-mapped incident creation.',
+    detail: 'Scoped infrastructure tickets, automated PR-to-In-Review transitions, and severity-mapped incident tracking.',
   },
   {
     name: 'Linear',
@@ -27,18 +20,18 @@ const WORKFLOW_TOOLS = [
     detail: 'Structured Block Kit incident timelines, CI/CD deploy status webhooks, and human-in-the-loop approval threads.',
   },
   {
-    name: 'GitHub',
+    name: 'GitHub Workflows',
     role: 'PR Reviews & Protection',
     detail: 'Branch protection rules, required CI/security checks, SARIF PR annotations, and auditable GitOps history.',
   },
   {
     name: 'Runbooks',
     role: 'Executable Ops Playbooks',
-    detail: 'Versioned Diagnose -> Route -> Approve -> Remediate -> Verify procedures codified in Markdown and AWS SSM YAML.',
+    detail: 'Versioned Diagnose → Route → Approve → Remediate → Verify procedures codified in Markdown and AWS SSM YAML.',
   },
   {
     name: 'Blameless Postmortems',
-    role: 'Root Cause Analysis (RCA)',
+    role: 'Root Cause Analysis',
     detail: 'Timeline-backed incident reviews focused on systemic fixes, error-budget impact, and follow-up tickets.',
   },
 ];
@@ -46,38 +39,34 @@ const WORKFLOW_TOOLS = [
 const COMMUNICATION_PRACTICES = [
   {
     id: 'ticket-execution',
-    code: 'OPS-01',
-    icon: ClipboardList,
+    code: '01',
     title: 'Structured Ticket Execution',
     summary:
       'Breaking infrastructure work into scoped Jira and Linear tickets with explicit acceptance criteria and rollback steps.',
     proof:
-      'Automated Jira ticket status transitions on PR preview creation in Multi-Environment CI/CD, and auto-linked severity-mapped incident tickets in AutoRemediate.',
+      'Automated Jira ticket transitions on PR preview creation in Multi-Environment CI/CD, and severity-mapped incident ticket creation in AutoRemediate.',
   },
   {
     id: 'incident-comms',
-    code: 'OPS-02',
-    icon: MessageSquare,
+    code: '02',
     title: 'Clear Incident & Deploy Comms',
     summary:
       'Posting concise Slack status updates during incidents/deployments and writing blameless Root Cause Analysis (RCA) & runbooks.',
     proof:
-      'Implemented Slack Block Kit incident timelines, weekly Grafana-to-Slack SLO reliability digests, and automated S3/JIRA blameless postmortem generation.',
+      'Implemented Slack Block Kit incident timelines, weekly Grafana-to-Slack SLO reliability digests, and automated S3/JIRA blameless postmortem templates.',
   },
   {
     id: 'dev-first-delivery',
-    code: 'OPS-03',
-    icon: GitPullRequest,
+    code: '03',
     title: 'Developer-First Delivery',
     summary:
       'Building self-service CI/CD pipelines and isolated feature environments that unblock application engineering teams.',
     proof:
-      'Provisioned per-PR AWS ECS Fargate + RDS preview URLs with Playwright smoke test comments directly on PRs, cutting review cycles from ~2 days to ~4 hours.',
+      'Provisioned per-PR AWS ECS Fargate + RDS preview URLs with Playwright smoke test comments directly on pull requests.',
   },
   {
     id: 'actionable-security',
-    code: 'OPS-04',
-    icon: BookOpenCheck,
+    code: '04',
     title: 'Actionable Security Reviews',
     summary:
       'Surfacing clear remediation guidance directly in pull requests rather than silently blocking merges.',
@@ -90,69 +79,58 @@ export default function TeamOpsSection() {
   const [openPracticeId, setOpenPracticeId] = useState(COMMUNICATION_PRACTICES[0].id);
 
   return (
-    <section id="team-ops" className="border-b border-[#D6D3C9] py-12 sm:py-16">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-5">
-          <div>
-            <div className="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-[#E84A1A] mb-1.5">
-              SECTION 03 // TEAM OPERATIONS & COLLABORATION
+    <section id="team-ops" className="hairline-b py-24 lg:py-32 bg-[#FAF9F5]">
+      <div className="max-w-[1280px] mx-auto px-6 sm:px-10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end mb-8">
+          <div className="lg:col-span-7">
+            <div className="font-mono text-xs text-[#5A5852] mb-2.5">
+              04 — Team Operations
             </div>
             <div className="overflow-hidden">
               <h2
                 data-bp-mask
-                className="font-display text-2xl sm:text-3xl font-bold text-[#141413] tracking-tight"
+                className="font-display text-3xl sm:text-4xl lg:text-[2.75rem] font-bold text-[#111110] tracking-[-0.03em] leading-[1.05]"
               >
-                Production Team Workflow & Engineering Communication
+                Collaboration &amp; Engineering Comms
               </h2>
             </div>
           </div>
-          <p className="text-sm text-[#57554E] max-w-md">
-            Built for cross-functional engineering squads using Jira, Linear, Slack, GitHub PR workflows, runbooks, and blameless postmortems.
+          <p className="lg:col-span-5 text-sm sm:text-[15px] text-[#5A5852] leading-relaxed lg:text-right">
+            Built for production engineering squads operating with Jira, Linear, Slack, GitHub PR workflows, runbooks, and blameless postmortems.
           </p>
         </div>
 
-        <div
-          data-bp-line
-          className="h-px bg-[#D6D3C9] w-full mb-8"
-        />
+        <div data-bp-line className="h-px bg-[#111110]/15 w-full mb-10" />
 
-        {/* Workflow & Collaboration Tool Grid (GSAP Staggered) */}
+        {/* Quiet 6-Tool Spec Grid */}
         <div
           data-bp-stagger-group
-          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 border border-[#D6D3C9] bg-[#FAF9F5] mb-8"
+          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-8 mb-14"
         >
           {WORKFLOW_TOOLS.map((tool) => (
             <div
               key={tool.name}
               data-bp-stagger-item
-              className="p-5 border-b border-r border-[#D6D3C9] flex flex-col gap-1.5 hover:bg-[#F4F3EE]/60 transition-colors"
+              className="pt-4 hairline-t space-y-1.5"
             >
-              <div className="flex items-center justify-between gap-2">
-                <span className="font-display text-base font-bold text-[#141413]">
+              <div className="flex items-baseline justify-between gap-2">
+                <h3 className="font-display text-base font-semibold text-[#111110]">
                   {tool.name}
-                </span>
-                <span className="font-mono text-[10px] uppercase tracking-wider px-1.5 py-0.5 bg-[#ECEAE2] text-[#57554E]">
+                </h3>
+                <span className="font-mono text-[11px] text-[#7B7870]">
                   {tool.role}
                 </span>
               </div>
-              <p className="text-xs text-[#57554E] leading-relaxed">
+              <p className="text-sm text-[#5A5852] leading-relaxed">
                 {tool.detail}
               </p>
             </div>
           ))}
         </div>
 
-        {/* Engineering Communication — Slide-Down Expanders */}
-        <div className="border border-[#D6D3C9] bg-[#FAF9F5] divide-y divide-[#D6D3C9]">
-          <div className="px-5 py-3 bg-[#ECEAE2]/70 flex items-center justify-between font-mono text-[11px] uppercase tracking-wider text-[#57554E]">
-            <span className="font-semibold text-[#141413]">
-              ENGINEERING COMMUNICATION STANDARDS
-            </span>
-            <span>SELECT ROW TO INSPECT EVIDENCE</span>
-          </div>
-
+        {/* Communication Practices — Hairline Slide-Down Ledger */}
+        <div className="hairline-t divide-y divide-[#111110]/12">
           {COMMUNICATION_PRACTICES.map((item) => {
-            const Icon = item.icon;
             const isOpen = openPracticeId === item.id;
             return (
               <div key={item.id}>
@@ -160,28 +138,23 @@ export default function TeamOpsSection() {
                   type="button"
                   onClick={() => setOpenPracticeId(isOpen ? null : item.id)}
                   aria-expanded={isOpen}
-                  className="w-full px-5 py-4 text-left flex items-start sm:items-center justify-between gap-4 hover:bg-[#F4F3EE]/70 transition-colors"
+                  className="w-full py-5 text-left grid grid-cols-12 gap-4 items-center hover:bg-[#F4F3EE]/60 transition-colors px-2 -mx-2"
                 >
-                  <div className="flex items-start gap-3.5 min-w-0">
-                    <span className="font-mono text-[11px] font-semibold text-[#E84A1A] pt-0.5 shrink-0">
-                      {item.code}
-                    </span>
-                    <div className="min-w-0">
-                      <div className="flex items-center gap-2">
-                        <Icon className="w-4 h-4 text-[#141413] shrink-0" aria-hidden="true" />
-                        <h3 className="font-display text-base font-bold text-[#141413]">
-                          {item.title}
-                        </h3>
-                      </div>
-                      <p className="text-sm text-[#57554E] mt-0.5 leading-relaxed">
-                        {item.summary}
-                      </p>
-                    </div>
+                  <span className="col-span-2 sm:col-span-1 font-mono text-xs text-[#E84A1A] font-semibold">
+                    {item.code}
+                  </span>
+                  <div className="col-span-9 sm:col-span-10 grid grid-cols-1 lg:grid-cols-12 gap-1.5 lg:gap-6 items-baseline">
+                    <h3 className="lg:col-span-4 font-display text-base font-semibold text-[#111110]">
+                      {item.title}
+                    </h3>
+                    <p className="lg:col-span-8 text-sm text-[#5A5852] leading-relaxed">
+                      {item.summary}
+                    </p>
                   </div>
                   <motion.span
                     animate={{ rotate: isOpen ? 180 : 0 }}
                     transition={{ duration: 0.2, ease: EASE_OUT }}
-                    className="text-[#57554E] pt-1 sm:pt-0 shrink-0"
+                    className="col-span-1 flex justify-end text-[#5A5852]"
                   >
                     <ChevronDown className="w-4 h-4" aria-hidden="true" />
                   </motion.span>
@@ -195,11 +168,11 @@ export default function TeamOpsSection() {
                       animate={{ height: 'auto', opacity: 1 }}
                       exit={{ height: 0, opacity: 0 }}
                       transition={SPRING_ACCORDION}
-                      className="overflow-hidden bg-[#F4F3EE]/80 border-t border-[#D6D3C9]"
+                      className="overflow-hidden"
                     >
-                      <div className="px-5 py-3.5 pl-14 text-xs sm:text-sm text-[#141413] leading-relaxed">
-                        <span className="font-mono text-[10px] font-semibold uppercase tracking-wider px-1.5 py-0.5 bg-[#141413] text-[#FAF9F5] mr-2">
-                          IMPLEMENTATION PROOF
+                      <div className="pb-5 pl-0 sm:pl-[8.333%] pr-4 text-sm text-[#111110] leading-relaxed">
+                        <span className="font-mono text-[11px] font-semibold text-[#5A5852] mr-2">
+                          Evidence:
                         </span>
                         {item.proof}
                       </div>

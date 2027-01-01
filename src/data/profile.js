@@ -12,7 +12,7 @@ export const profile = {
   portfolioRepo: 'https://github.com/divyal27/devops-sre-portfolio',
   resumeTexUrl: '/resume.tex',
   positioning:
-    'DevOps Engineer at Hisan Labs Pvt Ltd building CI/CD automation, AWS & Kubernetes infrastructure, observability stacks, and shift-left security pipelines across DevOps, SRE, and DevSecOps.',
+    'DevOps Engineer at Hisan Labs Pvt Ltd building CI/CD automation, AWS & Kubernetes infrastructure, observability stacks, and shift-left security pipelines.',
 
   verifiedImpact: [
     {

@@ -167,11 +167,11 @@ export default function App() {
               onSelectProject={handleSelectProject}
             />
 
+            <ExperienceSection />
+
             <SkillsMatrix onSelectProject={handleSelectProject} />
 
             <TeamOpsSection />
-
-            <ExperienceSection />
 
             <CertificationsSection />
           </main>

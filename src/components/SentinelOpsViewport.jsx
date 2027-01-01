@@ -550,8 +550,8 @@ export default function SentinelOpsViewport({ architecture3D }) {
         />
       )}
 
-      {/* Quick Node Selector Strip (Accessible Keyboard + Mobile) */}
-      <div className="px-4 py-2 bg-[#ECEAE2]/60 border-t border-[#D6D3C9] flex items-center gap-1.5 overflow-x-auto no-scrollbar font-mono text-[11px]">
+      {/* Quick Node Selector Strip (Accessible Keyboard + Responsive Wrap) */}
+      <div className="px-4 py-2.5 bg-[#ECEAE2]/60 border-t border-[#D6D3C9] flex flex-wrap items-center gap-1.5 font-mono text-[11px]">
         <span className="text-[10px] text-[#7A776E] uppercase shrink-0 mr-1">
           NODES:
         </span>

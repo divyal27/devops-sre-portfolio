@@ -3,110 +3,117 @@ import { profile } from '../data/profile';
 
 export default function ExperienceSection() {
   return (
-    <section id="experience" className="border-b border-[#D6D3C9] py-12 sm:py-16 bg-[#FAF9F5]">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="mb-5">
-          <div className="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-[#E84A1A] mb-1.5">
-            SECTION 04 // EXPERIENCE & EDUCATION
+    <section id="experience" className="hairline-b py-24 lg:py-32 bg-[#FAF9F5]">
+      <div className="max-w-[1280px] mx-auto px-6 sm:px-10">
+        {/* Section Header */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end mb-8">
+          <div className="lg:col-span-7">
+            <div className="font-mono text-xs text-[#5A5852] mb-2.5">
+              02 — Experience &amp; Education
+            </div>
+            <div className="overflow-hidden">
+              <h2
+                data-bp-mask
+                className="font-display text-3xl sm:text-4xl lg:text-[2.75rem] font-bold text-[#111110] tracking-[-0.03em] leading-[1.05]"
+              >
+                Verified Work Ledger
+              </h2>
+            </div>
           </div>
-          <div className="overflow-hidden">
-            <h2
-              data-bp-mask
-              className="font-display text-2xl sm:text-3xl font-bold text-[#141413] tracking-tight"
-            >
-              Verified Work History & Education
-            </h2>
-          </div>
+          <p className="lg:col-span-5 text-sm sm:text-[15px] text-[#5A5852] leading-relaxed lg:text-right">
+            Production engineering history and academic background, aligned directly with LinkedIn.
+          </p>
         </div>
 
-        <div
-          data-bp-line
-          className="h-px bg-[#D6D3C9] w-full mb-8"
-        />
+        <div data-bp-line className="h-px bg-[#111110]/15 w-full" />
 
-        <div data-bp-stagger-group className="space-y-4">
+        {/* Swiss Editorial Ledger — Aligned Columns, Hairline Dividers, Zero Bulky Cards */}
+        <div className="hidden lg:grid lg:grid-cols-12 gap-8 py-3.5 hairline-b font-mono text-[11px] text-[#7B7870]">
+          <div className="col-span-3">Duration</div>
+          <div className="col-span-4">Role &amp; Organization</div>
+          <div className="col-span-5">Scope &amp; Stack</div>
+        </div>
+
+        <div data-bp-stagger-group className="divide-y divide-[#111110]/12">
           {profile.experience.map((exp) => (
             <div
               key={exp.id}
               data-bp-stagger-item
-              className="border border-[#D6D3C9] bg-[#F4F3EE]/35 grid grid-cols-1 lg:grid-cols-12"
+              className="py-8 lg:py-10 grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-8 items-start"
             >
-              <div className="lg:col-span-4 p-5 border-b lg:border-b-0 lg:border-r border-[#D6D3C9] bg-[#F4F3EE]/70 flex flex-col justify-between gap-3">
-                <div>
-                  <div className="flex flex-wrap items-center justify-between gap-2 mb-1.5">
-                    <span className="font-mono text-[11px] text-[#E84A1A] font-semibold">
-                      {exp.code} // {exp.employmentType.toUpperCase()}
-                    </span>
-                    {exp.isCurrent && (
-                      <span className="inline-flex items-center gap-1.5 px-2 py-0.5 bg-[#141413] text-[#FAF9F5] font-mono text-[10px] font-semibold uppercase tracking-wider">
-                        <span className="w-1.5 h-1.5 rounded-full bg-[#1D6F42]" aria-hidden="true" />
-                        Present
-                      </span>
-                    )}
-                  </div>
-
-                  <h3 className="font-display text-lg font-bold text-[#141413]">
-                    {exp.role}
-                  </h3>
-                  <div className="text-sm font-medium text-[#141413] mt-0.5">
-                    {exp.company}
-                  </div>
-                  <div className="font-mono text-xs text-[#57554E] mt-1">
-                    {exp.period}
-                  </div>
-                  <div className="font-mono text-[11px] text-[#7A776E] mt-0.5">
-                    {exp.location}
-                  </div>
+              {/* Col 1: Duration & Status */}
+              <div className="lg:col-span-3 space-y-1.5">
+                <div className="font-mono text-xs font-medium text-[#111110] tabular-nums">
+                  {exp.period}
                 </div>
-
-                <div className="flex flex-wrap gap-1.5 pt-2">
-                  {exp.tools.map((t) => (
-                    <span
-                      key={t}
-                      className="px-2 py-0.5 bg-[#FAF9F5] border border-[#D6D3C9] font-mono text-[11px] text-[#57554E]"
-                    >
-                      {t}
+                <div className="flex items-center gap-2 font-mono text-[11px] text-[#5A5852]">
+                  <span>{exp.employmentType}</span>
+                  {exp.isCurrent && (
+                    <span className="inline-flex items-center gap-1.5 px-2 py-0.5 bg-[#EAE7DF] text-[#111110] font-medium">
+                      <span className="w-1.5 h-1.5 rounded-full bg-[#1D6F42]" aria-hidden="true" />
+                      Present
                     </span>
-                  ))}
+                  )}
                 </div>
               </div>
 
-              <div className="lg:col-span-8 p-5 bg-[#FAF9F5] flex items-center">
-                <ul className="space-y-2.5">
+              {/* Col 2: Role, Company & Location */}
+              <div className="lg:col-span-4 space-y-1">
+                <h3 className="font-display text-xl font-semibold text-[#111110] tracking-[-0.02em]">
+                  {exp.role}
+                </h3>
+                <div className="text-sm font-medium text-[#111110]">
+                  {exp.company}
+                </div>
+                <div className="font-mono text-xs text-[#7B7870]">
+                  {exp.location}
+                </div>
+              </div>
+
+              {/* Col 3: Concise Factual Scope & Tools */}
+              <div className="lg:col-span-5 space-y-4">
+                <ul className="space-y-2">
                   {exp.achievements.map((item, idx) => (
                     <li
                       key={idx}
-                      className="flex items-start gap-3 text-sm text-[#141413] leading-relaxed"
+                      className="text-sm text-[#5A5852] leading-relaxed"
                     >
-                      <span className="font-mono text-[11px] font-semibold text-[#7A776E] pt-0.5 shrink-0">
-                        {String(idx + 1).padStart(2, '0')}
-                      </span>
-                      <span>{item}</span>
+                      {item}
                     </li>
                   ))}
                 </ul>
+                <div className="flex flex-wrap gap-1.5">
+                  {exp.tools.map((tool) => (
+                    <span
+                      key={tool}
+                      className="px-2 py-0.5 bg-[#F4F3EE] hairline-border font-mono text-[11px] text-[#5A5852]"
+                    >
+                      {tool}
+                    </span>
+                  ))}
+                </div>
               </div>
             </div>
           ))}
 
-          {/* Education Spec Row */}
+          {/* Education Ledger Row */}
           <div
             data-bp-stagger-item
-            className="border border-[#D6D3C9] bg-[#FAF9F5] p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+            className="py-8 lg:py-9 grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-8 items-baseline"
           >
-            <div>
-              <div className="font-mono text-[11px] text-[#7A776E] font-semibold">
-                {profile.education.code} // EDUCATION
-              </div>
-              <div className="font-display text-base font-bold text-[#141413] mt-0.5">
+            <div className="lg:col-span-3 flex items-center gap-2 font-mono text-xs text-[#5A5852]">
+              <span className="text-[#111110] font-medium">Education</span>
+              <span className="px-2 py-0.5 bg-[#EAE7DF] text-[#111110] text-[11px] font-medium">
+                {profile.education.status}
+              </span>
+            </div>
+            <div className="lg:col-span-4">
+              <div className="font-display text-lg font-semibold text-[#111110] tracking-[-0.02em]">
                 {profile.education.institution}
               </div>
             </div>
-            <div className="flex items-center gap-2 font-mono text-xs text-[#57554E] shrink-0">
-              <span className="px-2 py-0.5 bg-[#141413] text-[#FAF9F5] text-[10px] font-semibold uppercase tracking-wider">
-                {profile.education.status}
-              </span>
-              <span>{profile.education.location}</span>
+            <div className="lg:col-span-5 font-mono text-xs text-[#7B7870]">
+              {profile.education.location}
             </div>
           </div>
         </div>
